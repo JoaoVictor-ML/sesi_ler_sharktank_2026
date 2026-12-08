@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Coordenação - Gestão de Refeitório</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/coordenador/public/style.css">
+</head>
+
+<body>
+
+    <!-- Ícones reutilizáveis -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-busca" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+        </symbol>
+        <symbol id="i-sino" viewBox="0 0 24 24">
+            <path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" />
+            <path d="M10 20a2.2 2.2 0 004 0" />
+        </symbol>
+        <symbol id="i-lua" viewBox="0 0 24 24">
+            <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+        </symbol>
+        <symbol id="i-sol" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+                d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24">
+            <path d="M6 9l6 6 6-6" />
+        </symbol>
+        <symbol id="i-mais" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-convite" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3.5" />
+            <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6" />
+        </symbol>
+        <symbol id="i-lista" viewBox="0 0 24 24">
+            <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+        </symbol>
+        <symbol id="i-grade" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="7" height="7" rx="2" />
+            <rect x="13" y="4" width="7" height="7" rx="2" />
+            <rect x="4" y="13" width="7" height="7" rx="2" />
+            <rect x="13" y="13" width="7" height="7" rx="2" />
+        </symbol>
+        <symbol id="i-lixo" viewBox="0 0 24 24">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+        </symbol>
+        <symbol id="i-abrir" viewBox="0 0 24 24">
+            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" />
+        </symbol>
+        <symbol id="i-brilho" viewBox="0 0 24 24">
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+        </symbol>
+    </svg>
+
+    <div class="app">
+
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="side" id="side">
+            <div class="marca">
+                <svg viewBox="0 0 512 512" role="img" aria-label="Logo Gestão de Refeitório">
+                    <defs>
+                        <linearGradient id="gA" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#0E4A2A" />
+                            <stop offset=".55" stop-color="#2F7D32" />
+                            <stop offset="1" stop-color="#A8D234" />
+                        </linearGradient>
+                        <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#F3CF7A" />
+                            <stop offset=".5" stop-color="#F7A94F" />
+                            <stop offset="1" stop-color="#F2802F" />
+                        </linearGradient>
+                        <linearGradient id="gC" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#1B6234" />
+                            <stop offset="1" stop-color="#A8D234" />
+                        </linearGradient>
+                        <linearGradient id="gD" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0" stop-color="#4E9A30" />
+                            <stop offset=".55" stop-color="#B5D63C" />
+                            <stop offset="1" stop-color="#F3CF7A" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="256" cy="256" r="250" fill="url(#gA)" />
+                    <circle cx="256" cy="256" r="228" fill="#FBF7EC" />
+                    <circle cx="256" cy="256" r="220" fill="none" stroke="url(#gB)" stroke-width="2" />
+                    <g transform="translate(256 256) scale(1.08) translate(-256 -254.75)">
+                        <path d="M108.2 253.9 A150 150 0 0 1 403.8 253.9" fill="none" stroke="url(#gB)" stroke-width="3"
+                            stroke-linecap="round" />
+                        <path d="M252 272 C208 274 170 244 160 192 C206 188 244 216 252 272 Z" fill="url(#gC)" />
+                        <path d="M260 272 C304 274 342 244 352 192 C306 188 268 216 260 272 Z" fill="#1B6234" />
+                        <path d="M256 274 C226 236 226 184 256 148 C286 184 286 236 256 274 Z" fill="url(#gD)" />
+                        <g stroke="#FBF7EC" stroke-width="3">
+                            <circle cx="108.2" cy="253.9" r="8" fill="#F2802F" />
+                            <circle cx="403.8" cy="253.9" r="8" fill="#F2802F" />
+                            <circle cx="149.9" cy="173.9" r="15" fill="#F3CF7A" />
+                            <circle cx="362.1" cy="173.9" r="15" fill="#F3CF7A" />
+                            <circle cx="256" cy="130" r="15" fill="url(#gB)" />
+                        </g>
+                        <path
+                            d="M150 250 C150 320 200 362 256 362 C312 362 362 320 362 250 C330 262 290 268 256 268 C222 268 182 262 150 250 Z"
+                            fill="#1F6B35" />
+                        <path
+                            d="M172 292 C192 334 226 348 256 348 C286 348 320 334 340 292 C316 322 284 332 256 332 C228 332 196 322 172 292 Z"
+                            fill="url(#gB)" />
+                        <path d="M256 374 C230 360 190 358 160 368 L160 386 C190 378 230 382 256 396 Z"
+                            fill="#8DBE2F" />
+                        <path d="M256 374 C282 360 322 358 352 368 L352 386 C322 378 282 382 256 396 Z"
+                            fill="#1B6234" />
+                        <g fill="url(#gB)">
+                            <rect x="92" y="282" width="24" height="36" rx="5" />
+                            <rect x="100.5" y="316" width="7" height="50" rx="3.5" />
+                            <path d="M408 282 C424 294 426 328 416 348 L408 348 Z" />
+                            <rect x="404.5" y="344" width="7" height="22" rx="3.5" />
+                        </g>
+                    </g>
+                </svg>
+                <strong>Gestão de<br>Refeitório</strong>
+            </div>
+
+            <nav class="nav" id="nav" aria-label="Menu principal">
+                <a class="ativo"><span class="ni"></span><span class="nl"></span></a>
+                <a><span class="ni"></span><span class="nl"></span></a>
+                <a><span class="ni"></span><span class="nl"></span></a>
+                <a><span class="ni"></span><span class="nl"></span></a>
+                <a><span class="ni"></span><span class="nl"></span></a>
+                <a><span class="ni"></span><span class="nl"></span></a>
+                <a><span class="ni"></span><span class="nl"></span></a>
+                <a><span class="ni"></span><span class="nl"></span></a>
+            </nav>
+
+            <div class="fundo-nav">
+                <div class="sep"></div>
+                <nav class="nav" aria-label="Menu secundário">
+                    <a><span class="ni"></span><span class="nl"></span></a>
+                    <a><span class="ni"></span><span class="nl"></span></a>
+                </nav>
+            </div>
+        </aside>
+        <div class="veu" id="veu"></div>
+
+        <!-- ========== ÁREA PRINCIPAL ========== -->
+        <div class="principal">
+
+            <header class="topo">
+                <div class="topo-esq">
+                    <button class="icon-btn menu-btn" id="menu" aria-label="Abrir menu"><svg class="i">
+                            <use href="#i-menu" />
+                        </svg></button>
+                    <h1 class="titulo">Bem-vindo, Coordenador(a)</h1>
+                </div>
+                <div class="topo-dir">
+                    <button class="icon-btn" aria-label="Buscar"><svg class="i">
+                            <use href="#i-busca" />
+                        </svg></button>
+                    <button class="icon-btn" id="tema" aria-label="Ativar tema claro" aria-pressed="false"><svg
+                            class="i i-lua">
+                            <use href="#i-lua" />
+                        </svg><svg class="i i-sol">
+                            <use href="#i-sol" />
+                        </svg></button>
+                    <button class="icon-btn" aria-label="Notificações"><svg class="i">
+                            <use href="#i-sino" />
+                        </svg></button>
+                    <div class="perfil"><span class="sk avatar"></span><span class="sk nome"></span><svg class="i">
+                            <use href="#i-seta" />
+                        </svg></div>
+                </div>
+            </header>
+
+            <main class="conteudo">
+
+                <div class="linha">
+                    <div class="tabs" role="tablist">
+                        <button class="tab ativo" role="tab" aria-selected="true" aria-label="Aba 1"><span
+                                class="sk"></span></button>
+                        <button class="tab" role="tab" aria-selected="false" aria-label="Aba 2"><span
+                                class="sk"></span></button>
+                        <button class="tab" role="tab" aria-selected="false" aria-label="Aba 3"><span
+                                class="sk"></span></button>
+                    </div>
+                    <div class="acoes-topo">
+                        <button class="btn" aria-label="Ação secundária"><svg class="i">
+                                <use href="#i-convite" />
+                            </svg><span class="sk"></span></button>
+                        <button class="btn primario" aria-label="Ação principal"><svg class="i">
+                                <use href="#i-mais" />
+                            </svg><span class="sk"></span></button>
+                    </div>
+                </div>
+
+                <div class="linha">
+                    <div class="busca">
+                        <svg class="i">
+                            <use href="#i-busca" />
+                        </svg>
+                        <input type="search" aria-label="Buscar">
+                    </div>
+                    <div class="visao">
+                        <button class="icon-btn" data-v="lista" aria-label="Exibir em lista"><svg class="i">
+                                <use href="#i-lista" />
+                            </svg></button>
+                        <button class="icon-btn ativo" data-v="grade" aria-label="Exibir em grade"><svg class="i">
+                                <use href="#i-grade" />
+                            </svg></button>
+                    </div>
+                </div>
+
+                <section class="grade" id="grade" aria-label="Cards">
+                    <article class="card">
+                        <div class="thumb"><span class="selo"><svg class="i">
+                                    <use href="#i-brilho" />
+                                </svg></span></div>
+                        <div class="info">
+                            <div class="textos"><span class="sk l1"></span><span class="sk l2"></span></div>
+                            <div class="acoes"><svg class="i del">
+                                    <use href="#i-lixo" />
+                                </svg><svg class="i">
+                                    <use href="#i-abrir" />
+                                </svg></div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="thumb"><span class="selo"><svg class="i">
+                                    <use href="#i-brilho" />
+                                </svg></span></div>
+                        <div class="info">
+                            <div class="textos"><span class="sk l1"></span><span class="sk l2"></span></div>
+                            <div class="acoes"><svg class="i del">
+                                    <use href="#i-lixo" />
+                                </svg><svg class="i">
+                                    <use href="#i-abrir" />
+                                </svg></div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="thumb"><span class="selo"><svg class="i">
+                                    <use href="#i-brilho" />
+                                </svg></span></div>
+                        <div class="info">
+                            <div class="textos"><span class="sk l1"></span><span class="sk l2"></span></div>
+                            <div class="acoes"><svg class="i del">
+                                    <use href="#i-lixo" />
+                                </svg><svg class="i">
+                                    <use href="#i-abrir" />
+                                </svg></div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="thumb"><span class="selo"><svg class="i">
+                                    <use href="#i-brilho" />
+                                </svg></span></div>
+                        <div class="info">
+                            <div class="textos"><span class="sk l1"></span><span class="sk l2"></span></div>
+                            <div class="acoes"><svg class="i del">
+                                    <use href="#i-lixo" />
+                                </svg><svg class="i">
+                                    <use href="#i-abrir" />
+                                </svg></div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="thumb"><span class="selo"><svg class="i">
+                                    <use href="#i-brilho" />
+                                </svg></span></div>
+                        <div class="info">
+                            <div class="textos"><span class="sk l1"></span><span class="sk l2"></span></div>
+                            <div class="acoes"><svg class="i del">
+                                    <use href="#i-lixo" />
+                                </svg><svg class="i">
+                                    <use href="#i-abrir" />
+                                </svg></div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="thumb"><span class="selo"><svg class="i">
+                                    <use href="#i-brilho" />
+                                </svg></span></div>
+                        <div class="info">
+                            <div class="textos"><span class="sk l1"></span><span class="sk l2"></span></div>
+                            <div class="acoes"><svg class="i del">
+                                    <use href="#i-lixo" />
+                                </svg><svg class="i">
+                                    <use href="#i-abrir" />
+                                </svg></div>
+                        </div>
+                    </article>
+                </section>
+
+            </main>
+        </div>
+    </div>
+    <script src="/coordenador/public/script.js"></script>
+</body>
+
+</html>

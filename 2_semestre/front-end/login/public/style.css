@@ -1,0 +1,609 @@
+/* ==========================================================
+   TELA DE LOGIN - GESTÃO DE REFEITÓRIO
+   Índice:
+   1. Variáveis (tema padrão)
+   2. Variáveis do tema claro
+   3. Reset e corpo da página
+   4. Coluna esquerda (identidade visual)
+   5. Coluna direita (cartão de login)
+   6. Seletor de perfil
+   7. Campos do formulário
+   8. Link "Esqueci minha senha"
+   9. Botão "Entrar"
+   10. Botão de trocar tema (lua / sol)
+   11. Responsivo (tablet e celular)
+   ========================================================== */
+
+
+/* ---------- 1. VARIÁVEIS (TEMA PADRÃO) ---------- */
+:root {
+  /* Verdes */
+  --verde-escuro: #1B4332;
+  --verde-medio: #2D6A4F;
+  --verde-claro: #40916C;
+
+  /* Laranjas */
+  --laranja: #FB8500;
+  --laranja-forte: #F77F00;
+  --laranja-suave: #FFF3E0;
+
+  /* Fundo, textos e bordas */
+  --fundo-pagina: #F8FAF9;
+  --fundo-cartao: #FFFFFF;
+  --fundo-campo: #FFFFFF;
+  --texto: #17302A;
+  --texto-suave: #5B6F67;
+  --borda: #DCE5E0;
+  --link: #2D6A4F;
+
+  /* Coluna esquerda */
+  --brand-texto: #FFFFFF;
+  --brand-texto-suave: rgba(255, 255, 255, 0.88);
+  --forma-1: rgba(255, 255, 255, 0.06);
+  --forma-2: rgba(255, 255, 255, 0.09);
+  --forma-3: rgba(251, 133, 0, 0.1);
+  --forma-4: rgba(255, 255, 255, 0.05);
+
+  /* Ícones dos perfis e botão principal */
+  --icone-fundo: #FFF3E0;
+  --icone-ativo: linear-gradient(135deg, #1B4332, #40916C);
+  --botao: linear-gradient(135deg, #1B4332, #2D6A4F 55%, #40916C);
+}
+
+
+/* ---------- 2. VARIÁVEIS DO TEMA CLARO ---------- */
+:root[data-theme="light"] {
+  --fundo-pagina: #FFF8E6;
+  --texto: #1B4332;
+  --borda: #E4E6E0;
+  --link: #2E7D32;
+
+  --brand-texto: #1B4D2B;
+  --brand-texto-suave: #2D6A3A;
+  --forma-1: #FCD9B8;
+  --forma-2: rgba(238, 170, 80, 0.7);
+  --forma-3: #F9C57C;
+  --forma-4: #FBCBAA;
+
+  --icone-fundo: #FBEBDD;
+  --icone-ativo: linear-gradient(135deg, #F28A1E, #E67A0E);
+  --botao: linear-gradient(135deg, #2E7D32, #2E7D32);
+}
+
+
+/* ---------- 3. RESET E CORPO DA PÁGINA ---------- */
+* {
+  box-sizing: border-box;
+}
+
+/* Evita animação enquanto a página ainda está carregando */
+html:not(.pronto) * {
+  transition: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background-color: var(--fundo-pagina);
+  color: var(--texto);
+  font-family: 'Nunito', 'Quicksand', Arial, sans-serif;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+
+/* ---------- 4. COLUNA ESQUERDA (IDENTIDADE VISUAL) ---------- */
+.brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--brand-texto);
+  background: linear-gradient(145deg, #1B4332 0%, #2D6A4F 55%, #40916C 100%);
+  transition: color 0.5s;
+}
+
+/* Camada do gradiente claro (aparece suavemente no tema claro) */
+.brand::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  background: linear-gradient(145deg, #EAF6EE 0%, #D8EDDC 55%, #C6E3CC 100%);
+  transition: opacity 0.5s;
+}
+
+:root[data-theme="light"] .brand::before {
+  opacity: 1;
+}
+
+/* Formas geométricas ao fundo */
+.shape {
+  position: absolute;
+  pointer-events: none;
+  transition: background-color 0.5s, border-color 0.5s;
+}
+
+.s1 {
+  width: 420px;
+  height: 420px;
+  top: -160px;
+  left: -140px;
+  border-radius: 50%;
+  background-color: var(--forma-1);
+}
+
+.s2 {
+  width: 300px;
+  height: 300px;
+  top: 18%;
+  right: -90px;
+  border-radius: 48px;
+  border: 2px solid var(--forma-2);
+  transform: rotate(24deg);
+}
+
+.s3 {
+  width: 520px;
+  height: 520px;
+  bottom: -260px;
+  right: -120px;
+  border-radius: 50%;
+  background-color: var(--forma-3);
+}
+
+.s4 {
+  width: 150px;
+  height: 150px;
+  bottom: 12%;
+  left: 8%;
+  border-radius: 36px;
+  background-color: var(--forma-4);
+  transform: rotate(-16deg);
+}
+
+/* Conteúdo fica acima das formas */
+.logo,
+.brand .text {
+  position: relative;
+}
+
+.logo {
+  width: 370px;
+  max-width: 80%;
+  height: auto;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+}
+
+.brand h1 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.brand p {
+  margin: 0 auto;
+  max-width: 24ch;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand-texto-suave);
+  transition: color 0.5s;
+}
+
+
+/* ---------- 5. COLUNA DIREITA (CARTÃO DE LOGIN) ---------- */
+.access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+dialog.login {
+  position: static;
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0;
+  padding: 40px;
+  background-color: var(--fundo-cartao);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(27, 67, 50, 0.2);
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s;
+}
+
+.login h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.login .sub {
+  margin: 0 0 22px 0;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+
+/* ---------- 6. SELETOR DE PERFIL ---------- */
+fieldset {
+  margin: 0 0 22px 0;
+  padding: 0;
+  border: none;
+}
+
+/* Título do grupo, visível apenas para leitores de tela */
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.profile {
+  position: relative;
+}
+
+/* O botão de rádio fica invisível, cobrindo todo o cartão */
+.profile input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Cartão do perfil (estado normal) */
+.profile .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background-color: var(--fundo-campo);
+  border: 2px solid var(--borda);
+  border-radius: 18px;
+  transition: all 0.3s;
+}
+
+/* Círculo do ícone */
+.profile .ico {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--laranja-forte);
+  background-color: var(--icone-fundo);
+  border-radius: 14px;
+  transition: all 0.3s;
+}
+
+.profile .ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Passar o mouse */
+.profile:hover .card {
+  border-color: #F4B66A;
+  transform: translateY(-2px);
+}
+
+/* Perfil selecionado */
+.profile input:checked + .card {
+  background-color: var(--laranja-suave);
+  border-color: var(--laranja);
+  box-shadow: 0 8px 18px rgba(251, 133, 0, 0.3);
+}
+
+.profile input:checked + .card .ico {
+  color: #FFFFFF;
+  background: var(--icone-ativo);
+}
+
+/* Foco pelo teclado */
+.profile input:focus + .card {
+  outline: 3px solid rgba(251, 133, 0, 0.45);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 7. CAMPOS DO FORMULÁRIO ---------- */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Ícone à esquerda do campo */
+.control svg.lead {
+  position: absolute;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+.control input {
+  width: 100%;
+  height: 52px;
+  padding: 0 46px 0 44px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--texto);
+  background-color: var(--fundo-campo);
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.control input::placeholder {
+  color: #8FA39A;
+}
+
+/* Campo em foco: borda e brilho laranja */
+.control input:focus {
+  border-color: var(--laranja);
+  box-shadow: 0 0 0 4px rgba(251, 133, 0, 0.18);
+}
+
+.control:focus-within svg.lead {
+  color: var(--laranja-forte);
+}
+
+/* Botão de mostrar/ocultar senha */
+.toggle {
+  position: absolute;
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto-suave);
+  background-color: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--laranja-forte);
+  background-color: var(--laranja-suave);
+}
+
+.toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Olho aberto/fechado */
+.toggle .off {
+  display: none;
+}
+
+.toggle[aria-pressed="true"] .on {
+  display: none;
+}
+
+.toggle[aria-pressed="true"] .off {
+  display: block;
+}
+
+
+/* ---------- 8. LINK "ESQUECI MINHA SENHA" ---------- */
+.forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 20px 0;
+}
+
+.forgot a {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.forgot a:hover {
+  color: var(--laranja-forte);
+  text-decoration: underline;
+}
+
+
+/* ---------- 9. BOTÃO "ENTRAR" ---------- */
+.submit {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--botao);
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(27, 67, 50, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Camada laranja que aparece ao passar o mouse */
+.submit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(135deg, #F77F00, #FB8500 60%, #FFA62B);
+  transition: opacity 0.3s;
+}
+
+.submit:hover {
+  box-shadow: 0 16px 28px rgba(247, 127, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.submit:hover::before,
+.submit:focus::before {
+  opacity: 1;
+}
+
+.submit:active {
+  transform: translateY(0);
+}
+
+
+/* ---------- 10. BOTÃO DE TROCAR TEMA (LUA / SOL) ---------- */
+.theme-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--laranja-forte);
+  background-color: var(--fundo-cartao);
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(27, 67, 50, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.5s, border-color 0.5s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.theme-toggle:focus {
+  outline: 3px solid rgba(251, 133, 0, 0.45);
+  outline-offset: 2px;
+}
+
+/* Os dois ícones ficam sobrepostos; um aparece e o outro some */
+.theme-toggle svg {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.5s, opacity 0.3s;
+}
+
+.icone-lua {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.icone-sol {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.theme-toggle[aria-pressed="true"] .icone-lua {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+.theme-toggle[aria-pressed="true"] .icone-sol {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+
+/* ---------- 11. RESPONSIVO (TABLET E CELULAR) ---------- */
+@media (max-width: 959px) {
+  /* Uma coluna só: identidade em cima, login embaixo */
+  body {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 22px 20px;
+    text-align: left;
+  }
+
+  .brand h1 {
+    margin-bottom: 4px;
+    font-size: 1.4rem;
+  }
+
+  .brand p {
+    max-width: none;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .logo {
+    width: 84px;
+  }
+
+  .s2,
+  .s4 {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  dialog.login {
+    padding: 24px 18px;
+  }
+
+  .profile .card {
+    font-size: 0.78rem;
+  }
+
+  .theme-toggle {
+    right: 16px;
+    bottom: 16px;
+  }
+}
